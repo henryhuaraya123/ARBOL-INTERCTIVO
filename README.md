@@ -1,72 +1,87 @@
-# 🎄 Grand Luxury Interactive 3D Christmas Tree
+# 🎄 Árbol de Navidad Interactivo 3D Pro - Experiencia de Lujo 🎄
 
-> 一个基于 **React**, **Three.js (R3F)** 和 **AI 手势识别** 的高保真 3D 圣诞树 Web 应用。
+Este proyecto es una experiencia inmersiva excepcional que combina **React**, **Three.js (R3F)** e **Inteligencia Artificial** de última generación para crear un árbol de navidad interactivo premium. No es solo un adorno digital; es una galería de recuerdos dinámica donde cada adorno es una memoria capturada en una "Polaroid" flotante.
 
-这个项目不仅仅是一棵树，它是一个承载记忆的交互式画廊。成百上千个粒子、璀璨的彩灯和悬浮的拍立得照片共同组成了一棵奢华的圣诞树。用户可以通过手势控制树的形态（聚合/散开）和视角旋转，体验电影级的视觉盛宴。
+![Estado del Proyecto](https://img.shields.io/badge/Estado-Producci%C3%B3n-gold?style=for-the-badge&logo=react)
+![Tecnología](https://img.shields.io/badge/Tecnolog%C3%ADa-Vite%20%2B%20ThreeJS-00d8ff?style=for-the-badge&logo=vite)
 
-![Project Preview](public/preview.png)
-*(注：建议在此处上传一张你的项目运行截图)*
+---
 
-## ✨ 核心特性
+## ✨ Características Estelares
 
-* **极致视觉体验**：由 45,000+ 个发光粒子组成的树身，配合动态光晕 (Bloom) 和辉光效果，营造梦幻氛围。
-* **记忆画廊**：照片以“拍立得”风格悬浮在树上，每一张都是一个独立的发光体，支持双面渲染。
-* **AI 手势控制**：无需鼠标，通过摄像头捕捉手势即可控制树的形态（聚合/散开）和视角旋转。
-* **丰富细节**：包含动态闪烁的彩灯、飘落的金银雪花、以及随机分布的圣诞礼物和糖果装饰。
-* **高度可定制**：**支持用户轻松替换为自己的照片，并自由调整照片数量。**
+*   **💎 Visuales Cinematográficos:** Más de 15,000 partículas brillantes, efectos de post-procesamiento bloom y luces dinámicas que reaccionan a la música y al ambiente.
+*   **🖐️ Control Gestual por AI:** Controla el árbol sin tocar la pantalla. Gracias a **MediaPipe**, puedes armar, desarmar o rotar el árbol con simples movimientos de tus manos frente a la cámara.
+*   **🎞️ Modo Cinta de Película (Film Strip):** Una galería tipo cine que desliza tus fotos personales en una cinta infinita con un diseño de lujo.
+*   **⏳ Salto en el Tiempo:** Activa el modo "Time Jump" para ver el árbol girar a velocidades hiperespaciales con efectos de estela luminosa.
+*   **🖼️ Portarretratos Automático:** En modo de espera, el sistema cicla tus fotos automáticamente con animaciones suaves de entrada y salida.
+*   **📹 Soporte de Cámara IP/DroidCam:** Úsalo como una instalación profesional usando tu teléfono como cámara remota (Capa IP).
 
-## 🛠️ 技术栈
+---
 
-* **框架**: React 18, Vite
-* **3D 引擎**: React Three Fiber (Three.js)
-* **工具库**: @react-three/drei, Maath
-* **后期处理**: @react-three/postprocessing
-* **AI 视觉**: MediaPipe Tasks Vision (Google)
+## 🚀 Instalación y Configuración
 
-## 🚀 快速开始
+Sigue estos pasos para tener tu árbol funcionando en minutos:
 
-### 1. 环境准备
-确保你的电脑已安装 [Node.js](https://nodejs.org/) (建议 v18 或更高版本)。
+### 1. Clonar e Instalar
+```bash
+# Instalar dependencias
+npm install
+```
 
-### 2. 安装依赖
-在项目根目录下打开终端，运行：```bash npm install
-### 3. 启动项目
+### 2. Estructura de Fotos
+Para que tus recuerdos aparezcan en el árbol, debes colocarlos en la carpeta:
+`src/photos/`
+
+*   **Foto Principal (Estrella):** Nombra una foto como `top.jpg`. Aparecerá en el centro o estrella si el diseño lo soporta.
+*   **Fotos de Recuerdos:** Simplemente arroja tus archivos `.jpg`, `.png` o `.webp` en `src/photos/`. El sistema las detectará y cargará **automáticamente**.
+
+> **Nota:** La carpeta `src/photos` está ignorada en Git por defecto para proteger tu privacidad.
+
+### 3. Ejecutar
+```bash
 npm run dev
-### 🖼️ 自定义照片
-### 1. 准备照片
-找到项目目录下的 public/photos/ 文件夹。
+```
 
-顶端大图/封面图：命名为 top.jpg（将显示在树顶的立体五角星上）。
+---
 
-树身照片：命名为 1.jpg, 2.jpg, 3.jpg ... 依次类推。
+## 🖐️ Guía de Gestos de Control
 
-建议：使用正方形或 4:3 比例的图片，文件大小不宜过大（建议单张 500kb 以内以保证流畅度）
-### 2. 替换照片
-直接将你自己的照片复制到 public/photos/ 文件夹中，覆盖原有的图片即可。请保持文件名格式不变（1.jpg, 2.jpg 等）。
-### 3. 修改照片数量 (增加或减少)
-如果你放入了更多照片（例如从默认的 31 张增加到 100 张），需要修改代码以通知程序加载它们。
-打开文件：src/App.tsx
-找到大约 第 19 行 的代码：// --- 动态生成照片列表 (top.jpg + 1.jpg 到 31.jpg) ---
-const TOTAL_NUMBERED_PHOTOS = 31; // <--- 修改这个数字！
-### 🖐️ 手势控制说明
-* **本项目内置了 AI 手势识别系统，请站在摄像头前进行操作（屏幕右下角有 DEBUG 按钮可查看摄像头画面）**：
-🖐 张开手掌 (Open Palm)	Disperse (散开)	圣诞树炸裂成漫天飞舞的粒子和照片
-✊ 握紧拳头 (Closed Fist)	Assemble (聚合)	所有元素瞬间聚合成一棵完美的圣诞树
-👋 手掌左右移动	旋转视角	手向左移，树向左转；手向右移，树向右转
-👋 手掌上下移动	俯仰视角	手向上移，视角抬高；手向下移，视角降低
-### ⚙️ 进阶配置
-* **如果你熟悉代码，可以在 src/App.tsx 中的 CONFIG 对象里调整更多视觉参数**：
-  const CONFIG = {
-  colors: { ... }, // 修改树、灯光、边框的颜色
+Asegúrate de estar frente a tu cámara para usar estos comandos inteligentes:
+
+| Gesto | Acción | Descripción |
+| :--- | :--- | :--- |
+| **✊ Puño Cerrado** | **Armar Árbol** | Reúne todas las partículas y fotos para formar el árbol perfecto. |
+| **🖐️ Palma Abierta** | **Dispersar** | Explota el árbol en una lluvia de luces y recuerdos. |
+| **🤘 Cuernos (I Love You)**| **Modo Galería** | Abre la cinta de película cinematográfica con todas tus fotos. |
+| **✌️ Victoria/Paz** | **Time Jump** | Activa la rotación hiperespacial y efectos visuales intensos. |
+| **👍 Pulgar Arriba** | **Modo Espera** | Activa el modo Portarretratos (Auto-Pilot). |
+| **☝️ Índice Arriba** | **Interacción** | Vuelve al modo de control gestual manual. |
+
+---
+
+## 🛠️ Configuración Avanzada
+
+Puedes personalizar casi todo en `src/App.tsx` dentro del objeto `CONFIG`:
+
+```typescript
+const CONFIG = {
   counts: {
-    foliage: 15000,   // 修改树叶粒子数量 (配置低可能会卡)
-    ornaments: 300,   // 修改悬挂的照片/拍立得数量
-    lights: 400       // 修改彩灯数量
+    foliage: 15000,   // Número de hojas (partículas)
+    ornaments: 300,   // Número de fotos/polaroids
   },
-  tree: { height: 22, radius: 9 }, // 修改树的大小
-  // ...
+  colors: {
+    emerald: '#004225', // Color principal de la estructura
+    gold: '#FFD700',    // Color de los acentos
+  },
+  cameraUrl: 'http://TU_IP:4747/video' // URL para usar DroidCam
 };
-### 📄 License
-MIT License. Feel free to use and modify for your own holiday celebrations!
-### Merry Christmas! 🎄✨
+```
 
+---
+
+## 📄 Créditos y Licencia
+
+Diseñado con ❤️ para la familia y amigos. 
+Basado en React Three Fiber y MediaPipe Vision.
+
+**¡Felices Fiestas! 🎄✨**

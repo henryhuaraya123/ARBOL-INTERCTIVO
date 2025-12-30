@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Photos
+photos/
+!photos/.gitkeep
+src/photos/*
+!src/photos/.gitkeep
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
